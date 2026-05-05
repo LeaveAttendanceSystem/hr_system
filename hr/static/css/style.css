@@ -1,0 +1,279 @@
+.dashboard-shell {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-bottom: 110px;
+}
+
+.dashboard-header {
+    padding-top: 8px;
+}
+
+.dashboard-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #0d6efd;
+    margin-bottom: 0.35rem;
+    line-height: 1.1;
+}
+
+.dashboard-subtitle {
+    color: #5f6b7a;
+    font-size: 1.15rem;
+    margin-bottom: 0;
+}
+
+.dashboard-card {
+    border: none !important;
+    border-radius: 18px !important;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08) !important;
+    background-color: #ffffff !important;
+    height: 100%;
+}
+
+.section-title {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    font-weight: 700;
+    color: #64748b !important;
+}
+
+.summary-card {
+    border: none !important;
+    border-radius: 18px !important;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08) !important;
+    background: #fff !important;
+    overflow: hidden;
+    position: relative;
+}
+
+.summary-card .card-body {
+    padding: 1.35rem 1.5rem !important;
+}
+
+.summary-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 4px;
+}
+
+.summary-total::before { background: #3b82f6; }
+.summary-approved::before { background: #10b981; }
+.summary-rejected::before { background: #ef4444; }
+.summary-pending::before { background: #f59e0b; }
+
+.summary-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #64748b;
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.02em;
+}
+
+.summary-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #0f172a;
+}
+
+.chart-card .card-body,
+.ai-card .card-body {
+    padding: 1.5rem !important;
+}
+
+.ai-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.risk-scroll-container {
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 8px;
+}
+
+.admin-ai-card {
+    min-height: 580px;
+}
+
+.admin-ai-card .risk-scroll-container {
+    max-height: 420px;
+    min-height: auto;
+}
+
+.risk-item {
+    border-left: 3px solid #2563eb;
+    padding-left: 14px;
+    margin-bottom: 1.25rem;
+    position: relative;
+}
+
+.risk-item:last-child {
+    margin-bottom: 0;
+}
+
+.risk-badge {
+    font-size: 0.7rem;
+    padding: 0.45rem 0.7rem;
+}
+
+.ai-insight-box {
+    background: #f8fafc;
+    padding: 0.75rem 0.85rem;
+    border-radius: 10px;
+    margin-top: 0.5rem;
+    border-left: 3px solid #3b82f6;
+    font-size: 0.8rem;
+}
+
+.submit-request-btn {
+    border-radius: 12px !important;
+    padding: 0.7rem 1rem !important;
+}
+
+.review-btn-bottom {
+    border-radius: 12px !important;
+    padding: 0.7rem 1rem !important;
+    font-weight: 600 !important;
+}
+
+.balance-card-clean .card-body {
+    padding: 1.5rem !important;
+}
+
+.balance-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.1;
+}
+
+.balance-meta-label {
+    color: #64748b;
+    font-size: 0.8rem;
+    display: block;
+}
+
+.balance-meta-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1;
+}
+
+.balance-progress-clean {
+    height: 10px;
+    border-radius: 999px;
+    background-color: #e9eef5;
+    overflow: hidden;
+}
+
+.balance-progress-clean .progress-bar {
+    border-radius: 999px;
+}
+
+.balance-footer-stats {
+    font-size: 0.92rem;
+    color: #64748b;
+}
+
+.report-card {
+    min-height: 120px;
+    max-height: 120px;
+}
+
+.report-card .card-body {
+    height: 100%;
+    padding: 1rem 1.25rem !important;
+}
+
+.report-card .btn {
+    white-space: nowrap;
+}
+.report-card p {
+    margin-bottom: 1rem !important;
+    line-height: 1.45;
+}
+
+
+
+.card.dashboard-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card.dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.08);
+}
+
+@media (max-width: 991.98px) {
+    .dashboard-title {
+        font-size: 2.4rem;
+    }
+
+    .dashboard-subtitle {
+        font-size: 1rem;
+    }
+
+    .ai-card {
+        min-height: auto;
+    }
+
+    .report-card {
+        min-height: auto;
+        max-height: none;
+    }
+}
+.nav-icon-btn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-icon-btn i {
+    font-size: 16px;
+}
+.nav-icon-btn:hover {
+    background-color: rgba(255,255,255,0.15);
+}
+/* ===== Clean Icon Navbar (No Boxes) ===== */
+.nav-icon-link {
+    color: white;
+    font-size: 18px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.nav-icon-link:hover {
+    color: #dbeafe; /* light blue hover */
+    transform: translateY(-1px);
+}
+.back-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background-color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0f172a;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+    background-color: #cbd5e1;
+    transform: translateX(-2px);
+}
+.admin-ai-card {
+    max-height: 520px;
+    overflow: hidden;
+}

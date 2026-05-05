@@ -1,0 +1,123 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}HR System{% endblock %}</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+{% if not hide_layout %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+    <div class="container-fluid">
+        <a href="/" class="navbar-brand fw-bold">
+            <i class="fa fa-building me-2"></i>HR Management System
+        </a>
+
+        {% if request.user.is_authenticated %}
+        <div class="d-flex align-items-center gap-3 ms-auto">
+
+            <!-- Notification Bell -->
+            <div class="dropdown">
+    <a href="#" class="text-white position-relative" data-bs-toggle="dropdown" aria-expanded="false" onclick="markNotificationsRead(); return true;">
+        <i class="fa fa-bell"></i>
+
+        {% if unread_notifications_count %}
+            <span id="notification-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                {{ unread_notifications_count }}
+            </span>
+        {% endif %}
+    </a>
+
+    <ul class="dropdown-menu dropdown-menu-end shadow p-2" style="width: 330px;">
+        <li class="dropdown-header fw-bold">
+            <i class="fa fa-bell me-2 text-primary"></i>Notifications
+        </li>
+
+        {% for notification in notifications %}
+            <li>
+                <div class="dropdown-item small border-bottom py-2">
+                    <div class="fw-semibold">{{ notification.message }}</div>
+                    <small class="text-muted">
+                        <i class="fa fa-clock me-1"></i>
+                        {{ notification.created_at|date:"d M Y, h:i A" }}
+                    </small>
+                </div>
+            </li>
+        {% empty %}
+            <li>
+                <div class="dropdown-item text-muted small py-2">
+                    No notifications yet.
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+
+            <a href="/" class="text-white">
+                <i class="fa fa-home"></i>
+            </a>
+
+            <a href="/leaves/" class="text-white">
+                <i class="fa fa-calendar-alt"></i>
+            </a>
+
+            <a href="/logout/" class="text-white">
+                <i class="fa fa-sign-out-alt"></i>
+            </a>
+
+            <span class="text-white">
+                <i class="fa fa-user me-1"></i>{{ request.user.username }}
+            </span>
+
+        </div>
+        {% endif %}
+    </div>
+</nav>
+{% endif %}
+
+<main class="main-content container py-4 flex-grow-1">
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                <i class="fas fa-bell me-2"></i>{{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+
+</main>
+
+{% if not hide_layout %}
+<footer class="text-center text-muted py-3">
+    <hr>
+    <p>© 2026 Ministry HR System | Developed by Noof</p>
+</footer>
+{% endif %}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function markNotificationsRead() {
+    fetch("{% url 'mark_notifications_read' %}")
+        .then(response => response.json())
+        .then(data => {
+            const countBadge = document.getElementById("notification-count");
+            if (countBadge) {
+                countBadge.style.display = "none";
+            }
+        });
+}
+</script>
+</body>
+</html>

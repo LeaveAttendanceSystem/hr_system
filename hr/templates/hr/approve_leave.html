@@ -1,0 +1,23 @@
+{% extends 'hr/base.html' %}
+
+{% block title %}Approve Leave{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow p-4">
+            <h2 class="mb-4 text-center">Approve Leave Request</h2>
+
+            <p><strong>Employee:</strong> {{ leave.employee.name }}</p>
+            <p><strong>Type:</strong> {{ leave.leave_type }}</p>
+            <p><strong>Reason:</strong> {{ leave.reason }}</p>
+
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-success w-100">Approve</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

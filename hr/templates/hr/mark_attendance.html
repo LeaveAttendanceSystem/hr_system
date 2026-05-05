@@ -1,0 +1,49 @@
+{% extends 'hr/base.html' %}
+
+{% block title %}Mark Attendance{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+        <div class="card shadow-sm border-0 rounded-4 p-4">
+            <h2 class="mb-3 text-center fw-bold">Mark Attendance</h2>
+            <p class="text-muted text-center mb-4">Record your attendance for {{ today }}</p>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label for="status" class="form-label fw-semibold">Attendance Status</label>
+                    <select name="status" id="status" class="form-select">
+                        <option value="Present">Present</option>
+                        <option value="Late">Late</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold rounded-3">
+                    <i class="fas fa-check-circle me-2"></i>Submit Attendance
+                </button>
+            </form>
+
+            <a href="/" class="btn btn-secondary mt-3 w-100 py-2 fw-semibold rounded-3">Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card select {
+        width: 100%;
+        border: 1px solid #dbe2ea;
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-size: 15px;
+        box-shadow: none;
+        outline: none;
+    }
+
+    .card select:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.15);
+    }
+</style>
+{% endblock %}

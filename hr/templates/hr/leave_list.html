@@ -1,0 +1,175 @@
+{% extends 'hr/base.html' %}
+
+{% block title %}Leave Requests{% endblock %}
+
+{% block content %}
+<div class="container-fluid main-content">
+    
+    <div class="d-flex align-items-center mb-4 mt-3">
+        <a href="/" class="back-btn me-3">
+            <i class="fas fa-arrow-left"></i>
+        </a>
+
+        <div>
+            {% if can_manage %}
+                <h2 class="fw-bold text-primary m-0">All Leave Requests</h2>
+                <p class="text-muted mb-0">Review leave applications and more information.</p>
+            {% else %}
+                <h2 class="fw-bold text-primary m-0">My Leave Requests</h2>
+                <p class="text-muted mb-0">Track your leave status and operational risk insights.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <form method="get" class="row g-3 align-items-end mb-4">
+        <div class="col-md-3">
+            <label for="status" class="form-label small fw-bold text-muted">Filter by Status</label>
+            <select name="status" id="status" class="form-select border-0 shadow-sm bg-white">
+                <option value="">All Statuses</option>
+                <option value="Pending" {% if status_filter == "Pending" %}selected{% endif %}>Pending</option>
+                <option value="Approved" {% if status_filter == "Approved" %}selected{% endif %}>Approved</option>
+                <option value="Rejected" {% if status_filter == "Rejected" %}selected{% endif %}>Rejected</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label for="leave_type" class="form-label small fw-bold text-muted">Filter by Type</label>
+            <select name="leave_type" id="leave_type" class="form-select border-0 shadow-sm bg-white">
+                <option value="">All Types</option>
+                <option value="Annual" {% if type_filter == "Annual" %}selected{% endif %}>Annual</option>
+                <option value="Sick" {% if type_filter == "Sick" %}selected{% endif %}>Sick</option>
+                <option value="Emergency" {% if type_filter == "Emergency" %}selected{% endif %}>Emergency</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-primary px-4 shadow-sm">Apply Filters</button>
+            <a href="/leaves/" class="btn btn-link text-muted ms-2 text-decoration-none">Reset</a>
+        </div>
+    </form>
+
+    <div class="card border-0 shadow-sm" style="border-radius: 15px; overflow: hidden;">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-dark text-white">
+                    <tr style="font-size: 0.85rem;">
+                        {% if can_manage %}
+                            <th class="ps-4">Employee</th>
+                        {% endif %}
+                        <th class="{% if not can_manage %}ps-4{% endif %}">Type</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Document</th>
+                        <th>AI Risk Evaluation</th>
+                        <th>Status</th>
+                        {% if can_manage %}
+                            <th class="pe-4 text-center">Actions</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for leave in leaves %}
+                    <tr>
+                        {% if can_manage %}
+                            <td class="ps-4 fw-bold">{{ leave.employee.name }}</td>
+                        {% endif %}
+                        <td class="{% if not can_manage %}ps-4{% endif %} fw-bold text-primary">
+                            {{ leave.leave_type }}
+                        </td>
+                        <td>{{ leave.start_date|date:"M d, Y" }}</td>
+                        <td>{{ leave.end_date|date:"M d, Y" }}</td>
+
+                        <td>
+                            {% if leave.supporting_document %}
+                                <a href="{{ leave.supporting_document.url }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-file me-1"></i> View File
+                                </a>
+                            {% else %}
+                                <span class="text-muted small">No File</span>
+                            {% endif %}
+                        </td>
+                        
+                        <td>
+                            {% if leave.status == 'Pending' %}
+                                <div class="d-flex align-items-center">
+                                    {% if pending_leaves > 3 %}
+                                        <span class="badge rounded-pill bg-danger py-2 px-3">
+                                            <i class="fas fa-shield-alt me-1"></i> High Risk
+                                        </span>
+                                    {% else %}
+                                        <span class="badge rounded-pill bg-success py-2 px-3">
+                                            <i class="fas fa-check-shield me-1"></i> Low Risk
+                                        </span>
+                                    {% endif %}
+                                </div>
+                            {% else %}
+                                <span class="text-muted small">Processed</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if leave.status == 'Approved' %}
+                                <span class="badge bg-success-subtle text-success border border-success px-3">{{ leave.status }}</span>
+                            {% elif leave.status == 'Rejected' %}
+                                <span class="badge bg-danger-subtle text-danger border border-danger px-3">{{ leave.status }}</span>
+                            {% else %}
+                                <span class="badge bg-warning-subtle text-warning-emphasis border border-warning px-3">{{ leave.status }}</span>
+                            {% endif %}
+                        </td>
+
+                        {% if can_manage %}
+<td class="pe-4 text-center">
+    {% if leave.status|lower == 'pending' %}
+        <a href="/approve/{{ leave.id }}/" class="btn btn-sm btn-success px-3 me-1">
+            <i class="fas fa-check me-1"></i> Approve
+        </a>
+        <a href="/reject/{{ leave.id }}/" class="btn btn-sm btn-danger px-3">
+            <i class="fas fa-times me-1"></i> Reject
+        </a>
+    {% else %}
+        <span class="badge bg-light text-muted border px-3 py-2">
+            Decision Made
+        </span>
+    {% endif %}
+</td>
+{% endif %}
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="{% if can_manage %}8{% else %}7{% endif %}" class="text-center py-5">
+                            <p class="text-muted">No leave requests found.</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .table thead th { padding: 15px; font-weight: 600; text-transform: uppercase; border: none; }
+    .table tbody td { padding: 18px 15px; border-bottom: 1px solid #f2f2f2; }
+    .bg-success-subtle { background-color: #e8f5e9 !important; }
+    .bg-danger-subtle { background-color: #ffebee !important; }
+    .bg-warning-subtle { background-color: #fff8e1 !important; }
+
+    .back-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        background-color: #e2e8f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #0f172a;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+    }
+
+    .back-btn:hover {
+        background-color: #cbd5e1;
+        transform: translateX(-2px);
+        color: #0f172a;
+    }
+</style>
+{% endblock %}

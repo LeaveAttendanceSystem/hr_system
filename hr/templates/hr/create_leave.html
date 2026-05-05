@@ -1,0 +1,127 @@
+{% extends 'hr/base.html' %}
+
+{% block title %}Submit Leave Request{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7 col-md-8">
+        <div class="card shadow-sm border-0 rounded-4 p-4">
+            <h2 class="mb-4 text-center fw-bold">Submit Leave Request</h2>
+
+            {% if error %}
+                <p class="text-danger mb-3">{{ error }}</p>
+            {% endif %}
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <!-- Leave Type -->
+                <div class="mb-3">
+                    <label for="{{ form.leave_type.id_for_label }}" class="form-label fw-semibold">Leave type</label>
+                    {{ form.leave_type }}
+                </div>
+
+                <!-- Dates -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.start_date.id_for_label }}" class="form-label fw-semibold">Start date</label>
+                        {{ form.start_date }}
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label for="{{ form.end_date.id_for_label }}" class="form-label fw-semibold">End date</label>
+                        {{ form.end_date }}
+                    </div>
+                </div>
+
+                <!-- Normal Reason -->
+                <div class="mb-4" id="reason-field">
+                    <label for="{{ form.reason.id_for_label }}" class="form-label fw-semibold">Reason</label>
+                    {{ form.reason }}
+                </div>
+
+                <!-- NEW: Other Reason -->
+                <div class="mb-4" id="other-reason-field" style="display:none;">
+                    <label for="{{ form.other_reason.id_for_label }}" class="form-label fw-semibold">Other Reason</label>
+                    {{ form.other_reason }}
+                </div>
+
+                <!-- Supporting Document -->
+                <div class="mb-4">
+                    <label class="form-label fw-semibold d-block">Supporting document</label>
+                    <div class="d-flex align-items-center flex-wrap gap-2">
+                        <label class="btn btn-outline-secondary mb-0 upload-btn">
+                            <i class="fas fa-paperclip me-1"></i> Upload File
+                            <input type="file" name="supporting_document" id="id_supporting_document" hidden>
+                        </label>
+                        <span id="file-name" class="text-muted small">No file selected</span>
+                    </div>
+                    <small class="text-muted d-block mt-2">Optional: upload a medical certificate or supporting paper.</small>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold rounded-3">Submit</button>
+            </form>
+
+            <a href="/leaves/" class="btn btn-secondary mt-3 w-100 py-2 fw-semibold rounded-3">Back to Leave List</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card input,
+    .card select,
+    .card textarea {
+        width: 100%;
+        border: 1px solid #dbe2ea;
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-size: 15px;
+        box-shadow: none;
+        outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card input:focus,
+    .card select:focus,
+    .card textarea:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.15);
+    }
+
+    .card textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    .upload-btn {
+        border-radius: 10px;
+    }
+</style>
+
+<script>
+// File name display (your original)
+document.getElementById('id_supporting_document').addEventListener('change', function(e) {
+    const fileName = e.target.files.length > 0 ? e.target.files[0].name : 'No file selected';
+    document.getElementById('file-name').textContent = fileName;
+});
+
+// 🔥 NEW: Show/Hide Other Reason
+const leaveType = document.getElementById("id_leave_type");
+const reasonField = document.getElementById("reason-field");
+const otherField = document.getElementById("other-reason-field");
+
+function toggleFields() {
+    if (leaveType.value === "Other") {
+        otherField.style.display = "block";
+        reasonField.style.display = "none";
+    } else {
+        otherField.style.display = "none";
+        reasonField.style.display = "block";
+    }
+}
+
+// Run on change + page load
+leaveType.addEventListener("change", toggleFields);
+window.onload = toggleFields;
+</script>
+{% endblock %}
