@@ -25,8 +25,7 @@ SECRET_KEY = 'django-insecure-ku+7lpn97p1d3on+rp$7&&heoyftk*g*0a&($9(17k^tm5sq6-
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
+ALLOWED_HOSTS = ['leaveattendancesystem.pythonanywhere.com', '127.0.0.1', 'localhost']
 
 # Application definition
 
